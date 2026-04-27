@@ -1,0 +1,41 @@
+/* ----------------------------------------------------------------------------
+   Hydrangea — gentle "breathe" animation for the bloom decoration around
+   the Hero name. Slow scale + tiny rotation, GPU-accelerated transforms only.
+   ---------------------------------------------------------------------------- */
+
+.hydrangea {
+  display: block;
+  transform-origin: center;
+  animation-name: hydrangea-breathe;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  animation-duration: 8s;
+  will-change: transform;
+}
+
+.hydrangea svg {
+  display: block;
+  overflow: visible;
+}
+
+@keyframes hydrangea-breathe {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.02) rotate(0.8deg);
+  }
+  50% {
+    transform: scale(1.04) rotate(0deg);
+  }
+  75% {
+    transform: scale(1.02) rotate(-0.8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hydrangea {
+    animation: none;
+  }
+}

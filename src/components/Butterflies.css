@@ -1,0 +1,111 @@
+/* ----------------------------------------------------------------------------
+   Butterflies — fixed atmospheric layer
+   ---------------------------------------------------------------------------- */
+
+.bf-layer {
+  /* Tailwind handles fixed/inset/z/pointer-events/overflow on the element. */
+}
+
+.bf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.bf svg {
+  display: block;
+  overflow: visible;
+}
+
+/* Wing groups hinge at the SVG body axis (x=100 in viewBox 200x160). */
+.bf-wings {
+  transform-origin: 100px 80px;
+  animation-name: bf-flutter;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  will-change: transform;
+}
+
+@keyframes bf-flutter {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.55);
+  }
+}
+
+/* Per-instance flutter speed — slight variation breaks visual sync. */
+.bf-1 .bf-wings { animation-duration: 0.14s; }
+.bf-2 .bf-wings { animation-duration: 0.17s; animation-delay: -0.05s; }
+.bf-3 .bf-wings { animation-duration: 0.13s; animation-delay: -0.02s; }
+.bf-4 .bf-wings { animation-duration: 0.16s; animation-delay: -0.08s; }
+
+/* Per-instance drift paths — each a 20–30s traversal with a sine-ish vertical
+   rhythm via keyframe stops. Negative delays distribute starting positions so
+   all four don't enter the screen at once. */
+
+.bf-1 {
+  animation: bf-drift-1 26s linear infinite;
+}
+.bf-2 {
+  animation: bf-drift-2 22s linear infinite;
+  animation-delay: -8s;
+}
+.bf-3 {
+  animation: bf-drift-3 28s linear infinite;
+  animation-delay: -15s;
+}
+.bf-4 {
+  animation: bf-drift-4 24s linear infinite;
+  animation-delay: -3s;
+}
+
+@keyframes bf-drift-1 {
+  0%   { transform: translate(-15vw, 18vh) rotate(-3deg); }
+  15%  { transform: translate(8vw, 12vh) rotate(2deg); }
+  30%  { transform: translate(28vw, 24vh) rotate(-2deg); }
+  45%  { transform: translate(48vw, 14vh) rotate(3deg); }
+  60%  { transform: translate(68vw, 26vh) rotate(-2deg); }
+  75%  { transform: translate(88vw, 16vh) rotate(2deg); }
+  90%  { transform: translate(105vw, 22vh) rotate(-1deg); }
+  100% { transform: translate(118vw, 18vh) rotate(0deg); }
+}
+
+@keyframes bf-drift-2 {
+  0%   { transform: translate(-12vw, 55vh) rotate(2deg); }
+  20%  { transform: translate(15vw, 48vh) rotate(-3deg); }
+  40%  { transform: translate(35vw, 60vh) rotate(2deg); }
+  60%  { transform: translate(58vw, 50vh) rotate(-2deg); }
+  80%  { transform: translate(82vw, 62vh) rotate(3deg); }
+  100% { transform: translate(115vw, 54vh) rotate(0deg); }
+}
+
+@keyframes bf-drift-3 {
+  0%   { transform: translate(-15vw, 80vh) rotate(-2deg); }
+  18%  { transform: translate(10vw, 72vh) rotate(3deg); }
+  36%  { transform: translate(30vw, 84vh) rotate(-2deg); }
+  54%  { transform: translate(52vw, 70vh) rotate(2deg); }
+  72%  { transform: translate(75vw, 82vh) rotate(-3deg); }
+  90%  { transform: translate(98vw, 74vh) rotate(2deg); }
+  100% { transform: translate(115vw, 80vh) rotate(0deg); }
+}
+
+/* B4 drifts the other direction for variety. */
+@keyframes bf-drift-4 {
+  0%   { transform: translate(115vw, 35vh) rotate(2deg); }
+  16%  { transform: translate(92vw, 42vh) rotate(-3deg); }
+  32%  { transform: translate(70vw, 30vh) rotate(2deg); }
+  48%  { transform: translate(48vw, 40vh) rotate(-2deg); }
+  64%  { transform: translate(28vw, 32vh) rotate(3deg); }
+  82%  { transform: translate(8vw, 38vh) rotate(-2deg); }
+  100% { transform: translate(-15vw, 34vh) rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bf-layer {
+    display: none;
+  }
+}
