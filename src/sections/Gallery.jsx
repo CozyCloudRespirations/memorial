@@ -116,7 +116,7 @@ export default function Gallery() {
     setActiveIndex((i) => (i - 1 + images.length) % images.length)
 
   return (
-    <section id="gallery" className="bg-ivory py-24 md:py-32">
+    <section id="gallery" className="bg-gradient-to-b from-mist to-lilac py-24 md:py-32">
       <Container>
         <SectionHeading eyebrow={EYEBROW} title={TITLE} tone="aubergine" />
 

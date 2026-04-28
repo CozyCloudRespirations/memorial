@@ -36,7 +36,7 @@ const P6_HER_LEGACY =
 
 // Paragraph 7 — Who she leaves behind.
 const P7_SHE_LEAVES_BEHIND =
-  'She leaves behind her mama Jeannine; her brother and sisters Aaron, Nikki, and Tera; her kids Kayla and Tanner; and the nine grandchildren who were the joy of her life — Lily, Oliver, Jonah, Wynter, Adelyn, Alylah, Grasyn, Averie, and Garett. We know she looks down on us every single day.'
+  'She leaves behind her mama Jeannine; her brother and sisters Aaron (Renee), Nikki (Matt), and Tera; her kids Kayla and Tanner; and the nine grandchildren who were the joy of her life — Lily, Oliver, Jonah, Wynter, Adelyn, Alylah, Grasyn, Averie, and Garett. We know she looks down on us every single day.'
 
 const PULL_QUOTE = '“I’m kind of a big deal”'
 const PULL_QUOTE_ATTRIBUTION = '— Mom'
@@ -61,26 +61,30 @@ const PARAGRAPHS = [
 
 export default function About() {
   return (
-    <section id="about" className="bg-mist py-24 md:py-32">
+    <section id="about" className="bg-gradient-to-b from-lilac to-mist py-24 md:py-32">
       <Container>
         <SectionHeading eyebrow={EYEBROW} title={TITLE} tone="aubergine" />
 
-        <div className="mt-16 grid items-start gap-12 md:mt-20 md:grid-cols-2 md:gap-14 lg:gap-20">
-          <div className="mx-auto w-full max-w-sm md:max-w-none">
-            <img
-              src={PORTRAIT_SRC}
-              alt={PORTRAIT_ALT}
-              loading="eager"
-              className="aspect-[1290/1346] w-full object-cover object-center shadow-2xl shadow-lavender/50"
-              style={{ borderRadius: BLOB_RADIUS }}
-            />
-          </div>
-
+        <div className="mt-16 md:mt-20">
           <div className="space-y-5 font-sans text-base leading-relaxed text-aubergine sm:text-lg">
+            <figure className="mx-auto mb-8 w-full max-w-sm md:float-left md:mb-4 md:mr-10 md:w-[44%] md:max-w-none lg:mr-14 lg:w-[42%]">
+              <img
+                src={PORTRAIT_SRC}
+                alt={PORTRAIT_ALT}
+                loading="eager"
+                className="aspect-[1290/1346] w-full object-cover object-center shadow-2xl shadow-lavender/50"
+                style={{
+                  borderRadius: BLOB_RADIUS,
+                  shapeOutside: `inset(0 round ${BLOB_RADIUS})`,
+                  shapeMargin: '1rem',
+                }}
+              />
+            </figure>
             {PARAGRAPHS.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
           </div>
+          <div aria-hidden="true" className="clear-both" />
         </div>
 
         <figure className="mx-auto mt-20 max-w-3xl text-center md:mt-24">

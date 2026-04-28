@@ -120,7 +120,7 @@ function Tier({ label, names, text, emphasis = false }) {
 
 export default function Family() {
   return (
-    <section id="family" className="bg-lilac py-24 md:py-32">
+    <section id="family" className="bg-gradient-to-b from-lilac via-lavender/40 to-lilac py-24 md:py-32">
       <Container>
         <SectionHeading eyebrow={EYEBROW} title={TITLE} tone="aubergine" />
 

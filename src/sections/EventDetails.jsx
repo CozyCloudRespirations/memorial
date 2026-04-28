@@ -54,7 +54,7 @@ const ERRORS = {
 
 export default function EventDetails() {
   return (
-    <section id="event-details" className="bg-mist py-24 md:py-32">
+    <section id="event-details" className="bg-gradient-to-b from-lilac to-mist py-24 md:py-32">
       <Container>
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -71,7 +71,7 @@ export default function EventDetails() {
 
 export function Rsvp() {
   return (
-    <section id="rsvp" className="bg-mist py-24 md:py-32">
+    <section id="rsvp" className="bg-gradient-to-b from-lilac to-mist py-24 md:py-32">
       <Container>
         <motion.div
           initial={{ opacity: 0, y: 24 }}
